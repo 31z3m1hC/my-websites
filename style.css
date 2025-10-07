@@ -1,0 +1,309 @@
+/*
+    references: I used your css grid class example as a template for my css code. 
+    Secondly I used copilot to uderstand the selector and declaration blocks 
+    of the elements in my css. I also used tons of online resources like 
+    https://developer.mozilla.org/en-US/docs/Web/CSS/display and 
+    https://stackoverflow.com/search?q=grid+layout&s=dcb8c1d7-d8d6-443e-a6d1-314600e3a068
+    and google search
+Display: 
+grid – generates a block-level grid
+inline-grid – generates an inline-level grid
+
+grid-template-columns
+grid-template-rows
+
+*/
+
+:root {
+    --main-radius: 5px;
+    --main-padding: 5px;
+    --blue: #1e90ff;
+    --white: #ffffff; 
+    --yellowish: #F7C600;
+}
+
+.container {
+    display: grid;
+    height: 100vh;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 0.5fr 0.5fr 4fr 0.5fr 4fr 4fr 0.5fr 4fr 0.5fr 4fr 0.5fr 4fr 4lsfr 0.5fr;
+    grid-template-areas:
+        "top-nav top-nav top-nav top-nav"
+        "sidebar about-header about-header about-header"
+        "sidebar about about about"
+        "sidebar publications-header publications-header publications-header"
+        "sidebar publication1 publication2 publication3"
+        "sidebar publication4 publication5 publication6"
+        "sidebar blogs-header blogs-header blogs-header"
+        "sidebar blog1 blog2 blog3"
+        "sidebar hobbies-header hobbies-header hobbies-header"
+        "sidebar hobbies hobbies hobbies"
+        "sidebar photos-header photos-header photos-header"
+        "sidebar photo1 photo2 photo3"
+        "sidebar photo4 photo5 photo6"
+        "footer footer footer footer";
+    gap: 0.5rem;
+    font-family: 'Noto Serif', serif;
+    font-weight: 800;
+    font-size: 1em;
+    color: #fff;
+}
+
+#about p {
+    margin: 0 1em;
+}
+
+#top-nav, #sidebar, #about, #about-header,
+#publications-header, #blogs-header, #hobbies-header,
+#photos-header, #publication1, #publication2, #publication3,
+#publication4, #publication5, #publication6,
+#blog1, #blog2, #blog3, #hobbies,
+#photo1, #photo2, #photo3, #photo4, #photo5, #photo6,
+footer {
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+}
+
+#about-header, #publications-header, #blogs-header, #hobbies-header, #photos-header {
+    background: var(--blue);
+    text-align: center;
+    font-size: 1em;
+}
+
+#about-header { grid-area: about-header; }
+#publications-header { grid-area: publications-header; }
+#blogs-header { grid-area: blogs-header; }
+#hobbies-header { grid-area: hobbies-header; }
+#photos-header { grid-area: photos-header; }
+
+header, section, article, figure, aside, footer {
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+nav { grid-area: nav; }
+
+#top-nav {
+    grid-area: top-nav;
+    height: 10em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#top-nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: normal;
+}
+
+#top-nav figure {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#top-nav figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--main-radius);
+}
+
+#sidebar { grid-area: sidebar; background: #59c3c3; }
+
+
+.sidebar-office {
+    color: white;
+    padding: 1em;
+    margin: 1em;
+    border-radius: var(--main-radius);
+    text-align: center;
+    font-size: 1em;
+}
+
+.sidebar-office p {
+    margin-top: 1em;
+    margin-bottom: 1em;
+    font-size: 1em;
+    color: white;
+    line-height: 1.5;
+}
+
+
+
+.sidebar-office a {
+    color: white;
+    text-decoration: none;
+}
+
+
+#about { grid-area: about; background: var(--yellowish); }
+
+#publication1, #publication2, #publication3, #publication4, #publication5, #publication6,
+#blog1, #blog2, #blog3, #hobbies,
+#photo1, #photo2, #photo3, #photo4, #photo5, #photo6 {
+    background: var(--yellowish);
+}
+
+#publication1 { grid-area: publication1; }
+#publication2 { grid-area: publication2; }
+#publication3 { grid-area: publication3; }
+#publication4 { grid-area: publication4; }
+#publication5 { grid-area: publication5; }
+#publication6 { grid-area: publication6; }
+#blog1 { grid-area: blog1; }
+#blog2 { grid-area: blog2; }
+#blog3 { grid-area: blog3; }
+#hobbies { grid-area: hobbies; }
+#photo1 { grid-area: photo1; }
+#photo2 { grid-area: photo2; }
+#photo3 { grid-area: photo3; }
+#photo4 { grid-area: photo4; }
+#photo5 { grid-area: photo5; }
+#photo6 { grid-area: photo6; }
+
+.photoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
+    gap: 1em;
+    padding: 1em;
+    justify-items: center;
+    align-items: center;
+}
+
+figure {
+    margin: 0;
+    padding: 0;
+    border-radius: 0.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 15em;
+    box-sizing: border-box;
+}
+
+.photo-img {
+    max-height: 100%;
+    width: auto;
+    object-fit: fill;
+    border-radius: 0.2em;
+    display: block;
+}
+
+.sidebar-photo {
+    width: 20em;
+    max-width: 30em;
+    border-radius: 4%;
+    display: block;
+    margin: 2em auto;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 1em;
+    margin: 1em;
+    text-align: center;
+}
+
+.sidebar-nav li { margin: 1em 0; }
+
+.sidebar-nav a {
+    margin: 1em 0;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+    gap: 2em;
+}
+
+.sidebar-nav a:hover { color: var(--yellowish); }
+
+article[id^="publication"] {
+    display: flex;
+    align-items: flex-start;
+    gap: 1em;
+    border-radius: var(--main-radius);
+    padding: 2rem;
+    color: var(--white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+article[id^="publication"] .doc-icon {
+    font-size: 1em;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+article[id^="publication"] .doc-text {
+    display: flex;
+    flex-direction: column;
+}
+
+article[id^="publication"] p,
+article[id^="blog"] p {
+    color: var(--white);
+    margin: 1em;
+}
+
+article[id^="blog"] {
+    background-color: var(--purple);
+    border-radius: var(--main-radius);
+    padding: 1.5rem;
+    color: var(--white);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    font-size: 1em;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+#hobbies {
+    background: var(--yellowish);
+    padding: var(--main-padding);
+    border-radius: var(--main-radius);
+    font-size: 1em;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 1em;
+}
+
+#hobbies span {
+    white-space: nowrap;
+    margin: 1em;
+    display: block;
+}
+
+footer {
+    grid-area: footer;
+    background-color: #f45b69;
+    text-align: center;
+    padding: 1em;
+    font-size: 1em;
+    border-radius: 0.4em;
+    margin-top: 0;
+}
+
+@media only screen and (max-width: 500px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "top-nav" "sidebar" "about-header" "about"
+            "publications-header" "publication1" "publication2" "publication3"
+            "publication4" "publication5" "publication6"
+            "blogs-header" "blog1" "blog2" "blog3"
+            "hobbies-header" "hobbies"
+            "photos-header" "photo1" "photo2" "photo3"
+            "photo4" "photo5" "photo6"
+            "footer";
+        gap: 0.5rem;
+    }
+}
+
+    /* #sidebar {
+        display: none;
+    } */
+

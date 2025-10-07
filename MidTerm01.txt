@@ -1,0 +1,13 @@
+First, we need to understand what the internet and web are before we can appreciate what really is a website. 
+The internet is the infrastructure that supports the web. Literally, it is a collection interconnected devices
+(computers, mobile, IoTs, etc). While the web is a service that runs on the internet consisting of webpages that
+can be accessed via browsers(a client program that can send request and receive response to and from web server)
+throught different communication protocols of which HTTPS is prominent. So a website is just a collection of your
+web pages that reside in a host computer/device know as a web server.
+Business wise, your web pages should contain information about you, like your skills, education, achievments,
+contributions to projects, work experience and so on. It is a platform to advertise yourself and skills to world
+because the web comnnects billions of devices together therefore, people can easily access and appreciate your 
+information online. They can also contact you or communicate with you too.
+On the other hand but also related, a web application consist of web pages or screens with more functional tools
+and widgets. It is more interactive than the website because it has tools like buttons, textviews, animations that
+are more interactive.
