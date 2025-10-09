@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'images/cosmos10.jpg'
   ];
 
-  let index = 0;
+  let position = 0;
   const headerImage = document.getElementById('header-image');
 
   if (!headerImage) {
@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function changeHeaderImage() {
-    index = (index + 1) % images.length;
-    headerImage.src = images[index];
+    position = (position + 1) % images.length;
+    headerImage.src = images[position];
   }
 
-  headerImage.src = images[index];
+  headerImage.src = images[position];
 
   setInterval(changeHeaderImage, 1000);
 });

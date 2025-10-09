@@ -20,13 +20,15 @@ grid-template-rows
     --blue: #1e90ff;
     --white: #ffffff; 
     --yellowish: #F7C600;
+    --font-size: 1em;
+    --line-height: 1.7;
 }
 
 .container {
     display: grid;
     height: 100vh;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: 0.5fr 0.5fr 4fr 0.5fr 4fr 4fr 0.5fr 4fr 0.5fr 4fr 0.5fr 4fr 4lsfr 0.5fr;
+    grid-template-rows: 0.5fr 0.5fr 4fr 0.5fr 4fr 4fr 0.5fr 4fr 0.5fr 4fr 0.5fr 4fr 4fr 0.5fr;
     grid-template-areas:
         "top-nav top-nav top-nav top-nav"
         "sidebar about-header about-header about-header"
@@ -50,7 +52,7 @@ grid-template-rows
 }
 
 #about p {
-    margin: 0 1em;
+    margin: 1em 1em;
 }
 
 #top-nav, #sidebar, #about, #about-header,
@@ -67,7 +69,7 @@ footer {
 #about-header, #publications-header, #blogs-header, #hobbies-header, #photos-header {
     background: var(--blue);
     text-align: center;
-    font-size: 1em;
+    font-size: var(--font-size);
 }
 
 #about-header { grid-area: about-header; }
@@ -76,17 +78,17 @@ footer {
 #hobbies-header { grid-area: hobbies-header; }
 #photos-header { grid-area: photos-header; }
 
-header, section, article, figure, aside, footer {
+header, section, article, figure, footer {
     margin: 0;
     padding: 0;
-    display: block;
+    display: grid;
 }
 
-nav { grid-area: nav; }
+nav { grid-area: nav; margin-top: 5em;}
 
 #top-nav {
     grid-area: top-nav;
-    height: 10em;
+    height: 12em;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -110,35 +112,39 @@ nav { grid-area: nav; }
     object-fit: cover;
     display: block;
     border-radius: var(--main-radius);
+    margin: 0;
+    padding: 0;
 }
 
-#sidebar { grid-area: sidebar; background: #59c3c3; }
+#sidebar { 
+    grid-area: sidebar; 
+    background: #59c3c3; 
+    display: block;
+}
 
 
 .sidebar-office {
     color: white;
-    padding: 1em;
-    margin: 1em;
-    border-radius: var(--main-radius);
     text-align: center;
-    font-size: 1em;
+    margin-top: 5em;
 }
 
 .sidebar-office p {
-    margin-top: 1em;
-    margin-bottom: 1em;
-    font-size: 1em;
-    color: white;
-    line-height: 1.5;
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    margin: 0;
 }
 
-
+.sidebar-office p:first-of-type {
+    font-weight: bold;
+    text-decoration: underline;
+}
 
 .sidebar-office a {
     color: white;
     text-decoration: none;
+    display: inline;
 }
-
 
 #about { grid-area: about; background: var(--yellowish); }
 
@@ -165,9 +171,34 @@ nav { grid-area: nav; }
 #photo5 { grid-area: photo5; }
 #photo6 { grid-area: photo6; }
 
+
+#hobbies {
+    background: var(--yellowish);
+    border-radius: var(--main-radius);
+    font-size: var(--font-size);
+    padding: 1em;  
+    display: grid;
+    justify-items: center;  
+}
+
+.hobbies-wrapper {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-rows: repeat(5, auto);   
+    justify-items: center;
+    line-height: var(--line-height); 
+}
+
+.hobbies-wrapper p {
+    margin: 0;  
+    white-space: nowrap;
+}
+
+
 .photoGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(25em, 1fr));
+    grid-auto-rows: 20em;
     gap: 1em;
     padding: 1em;
     justify-items: center;
@@ -176,27 +207,28 @@ nav { grid-area: nav; }
 
 figure {
     margin: 0;
-    padding: 0;
-    border-radius: 0.2em;
+    padding: var(--main-padding);
+    border-radius: var(--main-radius);
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 15em;
+    align-items: cover;
+    height: 30em;
     box-sizing: border-box;
+     overflow: hidden;
 }
 
 .photo-img {
-    max-height: 100%;
-    width: auto;
-    object-fit: fill;
-    border-radius: 0.2em;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: var(--main-radius);
     display: block;
 }
 
 .sidebar-photo {
     width: 20em;
     max-width: 30em;
-    border-radius: 4%;
+    border-radius: var(--main-radius);
     display: block;
     margin: 2em auto;
 }
@@ -211,38 +243,67 @@ figure {
 .sidebar-nav li { margin: 1em 0; }
 
 .sidebar-nav a {
-    margin: 1em 0;
+    margin: 0;
     text-decoration: none;
     color: var(--white);
     font-size: 1.2em;
     transition: color 0.3s ease;
-    gap: 2em;
+    gap: 0;
 }
 
 .sidebar-nav a:hover { color: var(--yellowish); }
 
+
+
+.sidebar-research {
+    display: grid;
+    justify-items: center;
+    gap: 0.5em;
+    margin-top: 5em;  
+}
+
+.sidebar-research p {
+    margin: 0;
+    text-decoration: underline;
+    line-height: var(--line-height);
+}
+
+.sidebar-research ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.3em;
+    justify-items: center;
+}
+
 article[id^="publication"] {
     display: flex;
     align-items: flex-start;
-    gap: 1em;
+    gap: 0;
     border-radius: var(--main-radius);
-    padding: 2rem;
+    padding: var(--main-padding);
     color: var(--white);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 article[id^="publication"] .doc-icon {
-    font-size: 1em;
-    flex-shrink: 0;
-    margin-top: 0.2rem;
+    font-size: var(--font-size);
+    flex-shrink: 1;
+    margin: var(--main-padding);
 }
 
 article[id^="publication"] .doc-text {
     display: flex;
     flex-direction: column;
+    margin-right: 0;
 }
 
-article[id^="publication"] p,
+article[id^="publication"] p {
+    color: var(--white);
+    margin-bottom: 1em; 
+    margin-left: 0;
+}
+
 article[id^="blog"] p {
     color: var(--white);
     margin: 1em;
@@ -254,36 +315,20 @@ article[id^="blog"] {
     padding: 1.5rem;
     color: var(--white);
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    font-size: 1em;
-    line-height: 1.5;
+    font-size: var(--font-size);
     display: flex;
     flex-direction: column;
 }
 
-#hobbies {
-    background: var(--yellowish);
-    padding: var(--main-padding);
-    border-radius: var(--main-radius);
-    font-size: 1em;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    gap: 1em;
-}
 
-#hobbies span {
-    white-space: nowrap;
-    margin: 1em;
-    display: block;
-}
 
 footer {
     grid-area: footer;
     background-color: #f45b69;
     text-align: center;
-    padding: 1em;
-    font-size: 1em;
-    border-radius: 0.4em;
+    padding: var(--main-padding);
+    font-size: var(--font-size);
+    border-radius: var(--main-radius);
     margin-top: 0;
 }
 
@@ -300,6 +345,14 @@ footer {
             "photo4" "photo5" "photo6"
             "footer";
         gap: 0.5rem;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    #hobbies {
+        justify-content: center; 
+        flex-wrap: wrap; 
+        gap: 0.5em; 
     }
 }
 
