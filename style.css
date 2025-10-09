@@ -22,6 +22,13 @@ grid-template-rows
     --yellowish: #F7C600;
     --font-size: 1em;
     --line-height: 1.7;
+    --greenish: #00FF00;
+    --blood-red: #7F1127;
+    --black: #000000;
+    --purple: #800080;
+    --pastel-pink: #F8C8DC;
+    --orange: #FFA500;
+    --violet: #7F00FF;
 }
 
 .container {
@@ -48,7 +55,7 @@ grid-template-rows
     font-family: 'Noto Serif', serif;
     font-weight: 800;
     font-size: 1em;
-    color: #fff;
+    color: var(--black);
 }
 
 #about p {
@@ -61,7 +68,7 @@ grid-template-rows
 #publication4, #publication5, #publication6,
 #blog1, #blog2, #blog3, #hobbies,
 #photo1, #photo2, #photo3, #photo4, #photo5, #photo6,
-footer {
+#footer {
     border-radius: var(--main-radius);
     padding: var(--main-padding);
 }
@@ -70,6 +77,7 @@ footer {
     background: var(--blue);
     text-align: center;
     font-size: var(--font-size);
+    color:white;
 }
 
 #about-header { grid-area: about-header; }
@@ -78,25 +86,23 @@ footer {
 #hobbies-header { grid-area: hobbies-header; }
 #photos-header { grid-area: photos-header; }
 
-header, section, article, figure, footer {
-    margin: 0;
-    padding: 0;
-    display: grid;
-}
+
 
 nav { grid-area: nav; margin-top: 5em;}
 
 #top-nav {
     grid-area: top-nav;
-    height: 12em;
+    height: 15em;
     display: flex;
     justify-content: center;
     align-items: center;
+    margin: 0;
+    padding: 0;
 }
 
 #top-nav a {
     text-decoration: none;
-    color: white;
+    color: var(--black);
     font-weight: normal;
 }
 
@@ -124,7 +130,7 @@ nav { grid-area: nav; margin-top: 5em;}
 
 
 .sidebar-office {
-    color: white;
+    color: var(--black);
     text-align: center;
     margin-top: 5em;
 }
@@ -141,17 +147,21 @@ nav { grid-area: nav; margin-top: 5em;}
 }
 
 .sidebar-office a {
-    color: white;
+    color: black;
     text-decoration: none;
     display: inline;
 }
 
-#about { grid-area: about; background: var(--yellowish); }
+#about { grid-area: about; background: var(--greenish); }
 
-#publication1, #publication2, #publication3, #publication4, #publication5, #publication6,
+
 #blog1, #blog2, #blog3, #hobbies,
 #photo1, #photo2, #photo3, #photo4, #photo5, #photo6 {
-    background: var(--yellowish);
+    background: var(--violet);
+}
+
+#publication1, #publication2, #publication3, #publication4, #publication5, #publication6 {
+    background-color: var(--orange);
 }
 
 #publication1 { grid-area: publication1; }
@@ -170,10 +180,11 @@ nav { grid-area: nav; margin-top: 5em;}
 #photo4 { grid-area: photo4; }
 #photo5 { grid-area: photo5; }
 #photo6 { grid-area: photo6; }
+#footer {grid-area: footer;}
 
 
 #hobbies {
-    background: var(--yellowish);
+    background: var(--pastel-pink);
     border-radius: var(--main-radius);
     font-size: var(--font-size);
     padding: 1em;  
@@ -212,9 +223,9 @@ figure {
     display: flex;
     justify-content: center;
     align-items: cover;
-    height: 30em;
+    height: 34em;
     box-sizing: border-box;
-     overflow: hidden;
+    overflow: hidden;
 }
 
 .photo-img {
@@ -245,7 +256,7 @@ figure {
 .sidebar-nav a {
     margin: 0;
     text-decoration: none;
-    color: var(--white);
+    color: var(--black);
     font-size: 1.2em;
     transition: color 0.3s ease;
     gap: 0;
@@ -259,7 +270,8 @@ figure {
     display: grid;
     justify-items: center;
     gap: 0.5em;
-    margin-top: 5em;  
+    margin-top: 5em;
+    margin-bottom: 1em;  
 }
 
 .sidebar-research p {
@@ -283,7 +295,7 @@ article[id^="publication"] {
     gap: 0;
     border-radius: var(--main-radius);
     padding: var(--main-padding);
-    color: var(--white);
+    color: var(--black);
 }
 
 article[id^="publication"] .doc-icon {
@@ -296,16 +308,17 @@ article[id^="publication"] .doc-text {
     display: flex;
     flex-direction: column;
     margin-right: 0;
+    color: var(--black);
 }
 
 article[id^="publication"] p {
-    color: var(--white);
+    color: var(--black);
     margin-bottom: 1em; 
     margin-left: 0;
 }
 
 article[id^="blog"] p {
-    color: var(--white);
+    color: var(--black);
     margin: 1em;
 }
 
@@ -313,7 +326,7 @@ article[id^="blog"] {
     background-color: var(--purple);
     border-radius: var(--main-radius);
     padding: 1.5rem;
-    color: var(--white);
+    color: var(--black);
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     font-size: var(--font-size);
     display: flex;
@@ -322,14 +335,14 @@ article[id^="blog"] {
 
 
 
-footer {
+#footer {
     grid-area: footer;
-    background-color: #f45b69;
+    background-color: var(--blue);
     text-align: center;
     padding: var(--main-padding);
     font-size: var(--font-size);
     border-radius: var(--main-radius);
-    margin-top: 0;
+    color: var(--white);
 }
 
 @media only screen and (max-width: 500px) {
