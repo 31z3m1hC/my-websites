@@ -3,48 +3,48 @@
     "id": 1,
     "name": "Banana",
     "price": 1.25,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/banana.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg"
   },
   {
     "id": 2,
     "name": "Papaya",
     "price": 0.75,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/papaya.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/Papaya_-_longitudinal_section.jpg"
   },
   {
     "id": 3,
     "name": "Pear",
     "price": 2.5,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/pear.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/D%27anjou_pear.jpg"
   },
   {
     "id": 4,
     "name": "Pineapple",
     "price": 3.0,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/pineapple.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Pinapple_fruit.jpg"
   },
   {
     "id": 5,
     "name": "Mangoes",
     "price": 4.0,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/mangoes.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/Mangos_-_single_and_halved.jpg"
   },
   {
     "id": 6,
     "name": "Coconuts",
     "price": 2.0,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/coconuts.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Coconuts_-_single_and_cracked_open.jpg"
   },
   {
     "id": 7,
     "name": "Grspes",
     "price": 3.5,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/grspes.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Grapes_4.jpg"
   },
   {
     "id": 8,
     "name": "Guava",
     "price": 5.0,
-    "image": "https://raw.githubusercontent.com/31z3m1hC/my-websites/main/guava.jpg"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Goiaba_vermelha.jpg"
   }
 ]
